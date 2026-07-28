@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="mdcpractice.demo.user.domain.UserTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-07-23T08:13:35.122Z" hostname="MacBook-Pro.local" time="0.02">
+  <properties/>
+  <testcase name="create_encodesPasswordAndLeavesIdNull()" classname="mdcpractice.demo.user.domain.UserTest" time="0.019"/>
+  <testcase name="matchesPassword_doesNothingWhenCorrect()" classname="mdcpractice.demo.user.domain.UserTest" time="0.001"/>
+  <testcase name="matchesPassword_throwsWhenWrong()" classname="mdcpractice.demo.user.domain.UserTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

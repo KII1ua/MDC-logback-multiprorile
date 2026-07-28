@@ -1,0 +1,2 @@
+11:52:53.332 [SpringApplicationShutdownHook] ERROR org.hibernate.orm.core - HHH000478: Unsuccessful: 
+    drop table if exists user cascade 
