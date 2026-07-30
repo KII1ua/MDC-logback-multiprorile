@@ -1,6 +1,7 @@
 package mdcpractice.demo.service;
 
 import lombok.extern.slf4j.Slf4j;
+import mdcpractice.demo.dto.OrderRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.concurrent.ThreadLocalRandom;
@@ -23,6 +24,7 @@ public class OrderService {
         log.info("주문 처리 종료 orderId={}", orderId);
         return orderId;
     }
+
 
     private void sleepRandom() {
         try {
