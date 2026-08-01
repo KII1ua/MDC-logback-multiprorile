@@ -1,4 +1,4 @@
-package mdcpractice.demo.user;
+package mdcpractice.demo.user.domain;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.persistence.Entity;

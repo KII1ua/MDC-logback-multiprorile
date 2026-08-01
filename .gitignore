@@ -1,9 +1,16 @@
+### Gradle ###
 HELP.md
-.gradle
+.gradle/
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
+
+### Java ###
+*.class
+hs_err_pid*
+replay_pid*
+*.hprof
 
 ### STS ###
 .apt_generated
@@ -46,3 +53,8 @@ logs/
 ### Environment ###
 .env
 .env.*
+
+### H2 Database ###
+*.mv.db
+*.trace.db
+*.lock.db
