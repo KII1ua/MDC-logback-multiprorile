@@ -7,8 +7,6 @@ import mdcpractice.demo.user.domain.Users;
 import mdcpractice.demo.user.infrastructure.BCryptPasswordEncryptor;
 import org.springframework.stereotype.Service;
 
-import javax.swing.text.html.Option;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
