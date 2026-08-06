@@ -1,7 +1,6 @@
 package mdcpractice.demo.user.interfaces;
 
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import mdcpractice.demo.common.AuthTokenStore;
 import mdcpractice.demo.common.LoginCheckInterceptor;
@@ -23,12 +22,21 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public UserResponse login(@RequestBody UserLoginReq req, HttpServletRequest request) {
+    public UserLoginRes login(@RequestBody UserLoginReq req) {
         User user = service.login(req.userId(), req.password());
 
         String token = authTokenStore.create(user.getUserId());
 
-        return UserResponse.from(user);
+        return UserLoginRes.of(token, user);
+    }
+
+    @PostMapping("/logout")
+    public void logout(HttpServletRequest request) {
+        String token = request.getHeader("Authorization");
+
+        if (token != null) {
+            authTokenStore.delete(token);
+        }
     }
 
     @GetMapping("/me")

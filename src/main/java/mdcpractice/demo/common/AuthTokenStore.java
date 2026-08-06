@@ -1,39 +1,28 @@
 package mdcpractice.demo.common;
 
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
 
-import java.time.Duration;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
+// 인스턴스별 JVM 메모리에만 저장되므로 N대 구성에서는 세션이 공유되지 않는다
 @Component
-@RequiredArgsConstructor
 public class AuthTokenStore {
-    private static final String KEY_PREFIX = "auth:";
-    private static final Duration TTL = Duration.ofMinutes(30);
-
-    private final StringRedisTemplate redisTemplate;
+    private final Map<String, String> tokens = new ConcurrentHashMap<>();
 
     public String create(String userId) {
         String token = UUID.randomUUID().toString();
-        redisTemplate.opsForValue().set(KEY_PREFIX + token, userId, TTL);
+        tokens.put(token, userId);
         return token;
     }
 
     public Optional<String> findUserId(String token) {
-        String key = KEY_PREFIX + token;
-        String userId = redisTemplate.opsForValue().get(key);
-
-        if(userId != null) {
-            redisTemplate.expire(key, TTL);
-        }
-
-        return Optional.ofNullable(userId);
+        return Optional.ofNullable(tokens.get(token));
     }
 
     public void delete(String token) {
-        redisTemplate.delete(KEY_PREFIX + token);
+        tokens.remove(token);
     }
 }
