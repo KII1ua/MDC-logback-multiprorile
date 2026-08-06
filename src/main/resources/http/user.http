@@ -1,0 +1,14 @@
+### 유저 저장 (POST /users/{id}?name=)
+POST http://localhost:8080/users/1?name=hi
+
+### 유저 조회 (GET /users/{id})
+GET http://localhost:8080/users/1
+
+### {{host}} 변수 버전으로 쓰고 싶으면:
+### 유저 저장
+
+POST {{host}}/users/1
+    ?name=hi
+
+### 유저 조회
+GET {{host}}/users/1

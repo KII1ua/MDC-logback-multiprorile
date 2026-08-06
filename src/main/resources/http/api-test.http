@@ -1,0 +1,64 @@
+### 1. 회원가입
+POST http://localhost:8080/api/user/register
+Content-Type: application/json
+
+{
+  "userId": "sungyoon",
+  "password": "1234",
+  "phoneNumber": "010-1234-5678",
+  "name": "성윤",
+  "age": 25
+}
+
+### 2. 로그인 (성공 시 응답의 token이 {{token}} 변수에 자동 저장됨)
+POST http://localhost:8080/api/user/login
+Content-Type: application/json
+
+{
+  "userId": "sungyoon",
+  "password": "1234"
+}
+
+> {%
+    client.global.set("token", response.body.token);
+%}
+
+### 3. 내 정보 조회 (토큰 인증)
+GET http://localhost:8080/api/user/me
+Authorization: {{token}}
+
+### 4. 내 정보 조회 - 토큰 없이 (401 나와야 정상)
+GET http://localhost:8080/api/user/me
+
+### 5. 내 정보 조회 - 잘못된 토큰 (401 나와야 정상)
+GET http://localhost:8080/api/user/me
+Authorization: invalid-token-12345
+
+### 6. 로그인 실패 - 비밀번호 틀림 (에러 나와야 정상)
+POST http://localhost:8080/api/user/login
+Content-Type: application/json
+
+{
+  "userId": "sungyoon",
+  "password": "wrong-password"
+}
+
+### 7. 로그아웃
+POST http://localhost:8080/api/user/logout
+Authorization: {{token}}
+
+### 8. 로그아웃 후 내 정보 조회 (401 나와야 정상 - 서버 측 즉시 무효화 확인)
+GET http://localhost:8080/api/user/me
+Authorization: {{token}}
+
+### ==========================================
+### N대 인스턴스 세션 공유 테스트
+### 사전 준비: 앱을 8080, 8081 두 포트로 띄우기
+###   ./gradlew bootRun --args='--server.port=8080'
+###   ./gradlew bootRun --args='--server.port=8081'
+### 순서: 2번(8080 로그인) 실행 후 → 아래 9번 실행
+### ==========================================
+
+### 9. 8080에서 받은 토큰으로 8081 인스턴스 호출 (성공하면 Redis 세션 공유 증명!)
+GET http://localhost:8081/api/user/me
+Authorization: {{token}}

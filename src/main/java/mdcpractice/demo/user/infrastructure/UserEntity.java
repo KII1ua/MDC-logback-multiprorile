@@ -5,7 +5,7 @@ import lombok.Getter;
 import mdcpractice.demo.user.domain.User;
 
 @Entity
-@Table(name = "user")
+@Table(name = "users")
 @Getter
 public class UserEntity {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)

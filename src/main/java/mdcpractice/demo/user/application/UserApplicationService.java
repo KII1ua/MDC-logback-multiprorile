@@ -26,12 +26,11 @@ public class UserApplicationService {
         User user = users.findByUserId(userId)
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
 
-        if(encryptor.matches(password, user.getPassword())) {
-            // 토큰 발급
+        if(!encryptor.matches(password, user.getPassword())) {
+            throw new IllegalArgumentException("비밀번호가 틀렸습니다.");
         }
-        else throw new IllegalArgumentException("비밀번호가 틀렸습니다.");
 
-        return null;
+        return user;
     }
 
     @Transactional
@@ -40,5 +39,10 @@ public class UserApplicationService {
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
 
         users.delete(user);
+    }
+
+    public User findByUserId(String userId) {
+        return users.findByUserId(userId)
+                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
     }
 }
