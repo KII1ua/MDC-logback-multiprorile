@@ -1,10 +1,3 @@
-# 세션 공유 실습용 (hash 브랜치): nginx 로드밸런서 + 앱 2대 + Postgres
-# HashMap 세션이라 인스턴스 간 세션이 공유되지 않는 문제를 재현한다.
-#
-#   docker compose -f docker-compose.lb.yml up -d --build
-#
-# 접속: http://localhost:8090 (nginx가 app1/app2로 라운드로빈)
-
 services:
   nginx:
     image: nginx:alpine
